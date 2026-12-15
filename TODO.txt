@@ -1,0 +1,20 @@
+Challenge 1:
+The File Copier (Readable & Writable)Build a script that copies a large video or ZIP file using streams.Goal:
+Learn basic data moving without overloading system memory.Task: 
+Create a fs.createReadStream and a fs.createWriteStream.
+Task: Use the .pipe() method to connect them
+Bonus: Listen to the finish event to log a success message.
+
+
+
+Challenge 2:
+ The Data Redactor (Transform Streams)Create a pipeline that reads a text file and masks sensitive data.Goal: Modify data chunks on the fly.
+ Task: Inherit or instantiate the Transform class from the stream module.
+ Task: Implement the _transform(chunk, encoding, callback) method.Task: Replace all instances of words like "password" or "secret" with [REDACTED].
+ Task: Pipe a text file stream through your transform stream into a new file.
+
+Challenge 3: The Live Progress Bar (Custom Writable)Build a custom writable stream that tracks upload progress in the console.Goal: Understand how writable streams consume data chunks.Task: Create a custom class extending Writable.Task: Get the total size of a target file using fs.statSync.Task: Track bytes received in the _write(chunk, encoding, callback) method.Task: Calculate the percentage and log a real-time progress bar to the terminal.
+
+Challenge 4: The CSV to JSON API (Pipeline & Compression)Build a memory-efficient backend task that compresses data.Goal: Use modern stream utilities and native compression.Task: Import pipeline from the stream/promises module.Task: Use fs.createReadStream to open a large .csv file.Task: Write a custom transform stream to convert CSV rows into JSON strings.Task: Pipe the JSON output into zlib.createGzip().Task: Save the final output to a .json.gz file using fs.createWriteStream.
+
+Challenge 5: The Controlled Flood (Handling Backpressure)Manually write data to a writable stream without using .pipe().Goal: Master backpressure, data accumulation, and system safety.Task: Create a loop that attempts to write 1 million rows of text to a file.Task: Monitor the return value of stream.write(chunk).Task: Pause the loop immediately when stream.write returns false.Task: Resume the loop only after the stream emits the drain event.
