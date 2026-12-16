@@ -3,9 +3,11 @@ const fs = require("fs/promises");
 async function StreamWrite() {
   console.time("writeMany");
 
-  const filePath = await fs.open("./test.txt", "w");
+  const filePath = process.argv[2];
 
-  const writeStream = filePath.createWriteStream();
+  const f = await fs.open(filePath, "w");
+
+  const writeStream = f.createWriteStream();
 
   let i = 0;
 
