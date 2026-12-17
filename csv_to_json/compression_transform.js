@@ -2,6 +2,8 @@ const { createReadStream, createWriteStream } = require("node:fs");
 const { createGzip } = require("node:zlib");
 const { pipeline } = require("node:stream/promises");
 const { Transform } = require("node:stream");
+const fs = require("node:fs");
+const Loader = require("./loader");
 
 //? After cmpressing and transforming run:
 //~ gunzip -c the fileZippedAndTransformed.json
@@ -11,6 +13,7 @@ class CsvToJson extends Transform {
     super();
     this.leftOverString = "";
     this.headers = null;
+    this.firstLine = true;
   }
 
   processLine(line) {
@@ -28,6 +31,13 @@ class CsvToJson extends Transform {
       }
 
       const transformedData = JSON.stringify(jsonData) + "\n";
+
+      if (this.firstLine) {
+        this.push("[");
+        this.firstLine = false;
+      } else {
+        this.push(",");
+      }
 
       this.push(transformedData);
     }
@@ -51,6 +61,10 @@ class CsvToJson extends Transform {
 
   _flush(callback) {
     this.processLine(this.leftOverString);
+    if (this.firstLine) {
+      this.push("[");
+    }
+    this.push("]");
     callback();
   }
 }
@@ -67,11 +81,15 @@ async function compressionTransform() {
     return console.log("Please provide a destination file path.");
   }
 
+  const size = fs.statSync(sourceFilePath).size;
+
+  const loader = new Loader(size, "Transforming and compressing");
   const csvToJson = new CsvToJson();
 
   try {
     await pipeline(
       createReadStream(sourceFilePath),
+      loader,
       csvToJson,
       createGzip(),
       createWriteStream(destinationFilePath),
