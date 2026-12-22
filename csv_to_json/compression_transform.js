@@ -5,7 +5,7 @@ const { Transform } = require("node:stream");
 const fs = require("node:fs");
 const Loader = require("./loader");
 
-//? After cmpressing and transforming run:
+//? After compression and transforming run:
 //~ gunzip -c the fileZippedAndTransformed.json
 
 class CsvToJson extends Transform {
