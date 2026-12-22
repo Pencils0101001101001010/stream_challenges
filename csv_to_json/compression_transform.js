@@ -83,7 +83,7 @@ async function compressionTransform() {
 
   const size = fs.statSync(sourceFilePath).size;
 
-  const loader = new Loader(size, "Transforming and compressing");
+  const loader = new Loader(size, "Transforming & compressing...");
   const csvToJson = new CsvToJson();
 
   try {
