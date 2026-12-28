@@ -18,3 +18,45 @@ Done Challenge 3: The Live Progress Bar (Custom Writable)Build a custom writable
 Done Challenge 4: The CSV to JSON API (Pipeline & Compression)Build a memory-efficient backend task that compresses data.Goal: Use modern stream utilities and native compression.Task: Import pipeline from the stream/promises module.Task: Use fs.createReadStream to open a large .csv file.Task: Write a custom transform stream to convert CSV rows into JSON strings.Task: Pipe the JSON output into zlib.createGzip().Task: Save the final output to a .json.gz file using fs.createWriteStream.
 
 Done Challenge 5: The Controlled Flood (Handling Backpressure)Manually write data to a writable stream without using .pipe().Goal: Master backpressure, data accumulation, and system safety.Task: Create a loop that attempts to write 1 million rows of text to a file.Task: Monitor the return value of stream.write(chunk).Task: Pause the loop immediately when stream.write returns false.Task: Resume the loop only after the stream emits the drain event.
+
+
+### Challenge 6: The Log Analyzer (Chunk Boundaries)
+**Goal:** Handle data that gets split between chunks.
+
+- Write a `Transform` that turns raw chunks into complete lines, keeping any partial line until the next chunk and emitting the last one in `_flush()`.
+- Pipe the lines into a second transform in `objectMode` that parses each into `{ level, message, timestamp }`.
+- Count the errors and warnings, then write a summary report.
+- **Test:** Set `highWaterMark: 8` on the read stream. Your results shouldn't change.
+
+Try that test on Challenges 2 and 4 too. If "password" or a CSV row is split across two chunks, a simple transform will miss or break it.
+
+### Challenge 7: The Batch Importer (Async Writes)
+**Goal:** Feed a slow destination without flooding it.
+
+- Create a custom `Readable` that generates 100,000 user objects.
+- Create a `Writable` that collects them into batches of 500 and "saves" each batch to a fake database using `setTimeout`.
+- Use `_final()` to save any leftover records.
+- **Bonus:** Allow up to 3 batches to save at once, while still applying backpressure.
+
+### Challenge 8: The Stream Splitter (Fan-Out)
+**Goal:** Send one source to several destinations.
+
+- Read a large file once.
+- At the same time, save a copy, save a gzipped version and calculate its SHA-256 hash.
+- **Bonus:** Make one destination very slow and observe how it affects the others. Then make one fail and clean up all the partial files.
+
+### Challenge 9: The File Vault (Encryption)
+**Goal:** Chain compression and encryption.
+
+- Build a CLI with `encrypt` and `decrypt` commands using `pipeline`.
+- Compress, then encrypt with `aes-256-gcm`, deriving the key from a password with `crypto.scrypt`.
+- Store the salt, IV and authentication tag with the file.
+- **Bonus:** Reject a wrong password or a tampered file, and delete the partial output.
+
+### Challenge 10: The Video Server (HTTP Streaming)
+**Goal:** Use streams in a real web server.
+
+- Using only the `http` and `fs` modules, serve a video to the browser.
+- Read the `Range` header and respond with status `206 Partial Content`.
+- Use `createReadStream` with `start` and `end` to send only the requested bytes.
+- **Bonus:** Handle invalid ranges with `416`, and check that file streams close when the viewer disconnects.
