@@ -20,7 +20,7 @@ Done Challenge 4: The CSV to JSON API (Pipeline & Compression)Build a memory-eff
 Done Challenge 5: The Controlled Flood (Handling Backpressure)Manually write data to a writable stream without using .pipe().Goal: Master backpressure, data accumulation, and system safety.Task: Create a loop that attempts to write 1 million rows of text to a file.Task: Monitor the return value of stream.write(chunk).Task: Pause the loop immediately when stream.write returns false.Task: Resume the loop only after the stream emits the drain event.
 
 
-### Challenge 6: The Log Analyzer (Chunk Boundaries)
+DONE Challenge 6: The Log Analyzer (Chunk Boundaries)
 **Goal:** Handle data that gets split between chunks.
 
 - Write a `Transform` that turns raw chunks into complete lines, keeping any partial line until the next chunk and emitting the last one in `_flush()`.
