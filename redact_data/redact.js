@@ -82,10 +82,7 @@ class SanitizeInput extends Transform {
   const size = stats.size;
   // console.log(stats);
 
-  const readStream = inputFile.createReadStream({
-    highWaterMark: 8,
-    encoding: "utf-8",
-  });
+  const readStream = inputFile.createReadStream();
   const writeStream = outputFile.createWriteStream();
 
   const sanitize = new SanitizeInput(size);
